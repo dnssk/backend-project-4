@@ -1,10 +1,10 @@
 # Загрузчик страниц (JS)
 
-[![hexlet-check](https://github.com/dnssk/backend-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/dnssk/backend-project-4/actions)
+[![hexlet-check](https://github.com/dnssk/backend-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/dnssk/backend-project-4/actions) [![CI](https://github.com/dnssk/backend-project-4/actions/workflows/main.yml/badge.svg)](https://github.com/dnssk/backend-project-4/actions)
 
 На базовом уровне научитесь работать с асинхронным кодом в JavaScript, писать тесты на Mock / Stub, работать с ошибками и исключениями, DOM, promises, async / await, работать с HTTP.
 
-Учебный проект Хекслета: https://ru.hexlet.io/programs/backend
+Учебный проект Хекслета: https://ru.hexlet.io/programs/backend<br>
 Как это должно работать: https://asciinema.org/a/dVKok25V5xW2SkjMF4LE8fZOw
 
 ## Стек
@@ -22,8 +22,9 @@ cd backend-project-4
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
-
+| 🔖 Задача | 👀 Демонстрация |
+|:---|:---:|
+| Загрузка веб-страницы | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/9dWbyUvmaKgie4yt) |
 ---
 
 <details>
