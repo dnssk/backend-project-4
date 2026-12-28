@@ -26,18 +26,18 @@ if (values.version) {
 }
 
 if (values.help) {
-  console.log(`page-loader --help
-Usage: page-loader [options] <url>
+  console.log(`Usage: page-loader [options] <url>
 
 Page loader utility
 
 Options:
   -V, --version      output the version number
-  -o, --output <dir>   output directory (default: "/home/user/current-dir")
+  -o, --output <dir>   output directory (default: "${process.cwd()}")
   -h, --help         display help for command`);
   process.exit(0);
 }
 
-const [dir] = positionals;
+const [url] = positionals;
 const outputDir = values.output || process.cwd();
-pageLoader(dir, outputDir).then((filepath) => console.log(filepath));
+
+pageLoader(url, outputDir).then((filepath) => console.log(filepath));
