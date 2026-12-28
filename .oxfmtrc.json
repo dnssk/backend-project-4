@@ -1,4 +1,4 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
-  "ignorePatterns": ["*.json", "*.md", "*.yml"]
+  "ignorePatterns": ["*.json", "*.md", "*.yml", "__fixtures__"]
 }
