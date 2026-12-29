@@ -26,6 +26,7 @@ cd backend-project-4
 |:---|:---:|
 | Загрузка веб-страницы | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/9dWbyUvmaKgie4yt) |
 | Загрузка веб-страницы (HTML + картинки) | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/bo7FOXo2mvhsgexZ) |
+| Загрузка веб-страницы (HTML, CSS, JS, картинки) | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/ac3oNCS1xKyCAx8W) |
 ---
 
 <details>
