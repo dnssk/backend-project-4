@@ -1,19 +1,31 @@
 import path from "node:path";
 import fsp from "node:fs/promises";
-import axios from "axios";
+import debug from "debug";
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const axios = require("axios");
+
+const log = debug("page-loader:download");
 
 const downloadAsset = (asset, targetDir) => {
+  log("↓ %s", asset.url);
+
   const assetPath = path.join(targetDir, asset.fileName);
 
-  return axios
-    .get(asset.url, { responseType: "arraybuffer" })
-    .then((response) => fsp.writeFile(assetPath, response.data));
+  return axios.get(asset.url, { responseType: "arraybuffer" }).then((response) => {
+    log("✓ %s", asset.fileName);
+    return fsp.writeFile(assetPath, response.data);
+  });
 };
 
 export const downloadAssets = (assets, targetDir) => {
   if (assets.length === 0) {
+    log("nothing to downloading");
     return Promise.resolve();
   }
+
+  log("start %d assets → %s", assets.length, targetDir);
 
   return fsp
     .mkdir(targetDir, { recursive: true })
