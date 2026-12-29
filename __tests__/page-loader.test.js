@@ -24,27 +24,38 @@ test("pageLoader downloads page", async () => {
   const expectedHtml = await readFixture("after.html");
   const sourceImage = await fsp.readFile(getFixturePath("nodejs.png"));
 
-  nock("https://ru.hexlet.io").get("/courses").reply(200, sourceHtml);
+  const sourceCss = await readFixture("application.css");
+  const sourceJs = await readFixture("runtime.js");
+
+  nock("https://ru.hexlet.io").get("/courses").times(2).reply(200, sourceHtml);
+
+  nock("https://ru.hexlet.io").get("/assets/application.css").reply(200, sourceCss);
 
   nock("https://ru.hexlet.io").get("/assets/professions/nodejs.png").reply(200, sourceImage);
 
+  nock("https://ru.hexlet.io").get("/packs/js/runtime.js").reply(200, sourceJs);
+
   const htmlPath = await pageLoader("https://ru.hexlet.io/courses", tempDir);
 
+  const filesDir = path.join(tempDir, "ru-hexlet-io-courses_files");
   const expectedHtmlPath = path.join(tempDir, "ru-hexlet-io-courses.html");
 
-  const imagePath = path.join(
-    tempDir,
-    "ru-hexlet-io-courses_files",
-    "ru-hexlet-io-assets-professions-nodejs.png",
+  const actualHtml = await fsp.readFile(htmlPath, "utf-8");
+  const actualCss = await fsp.readFile(
+    path.join(filesDir, "ru-hexlet-io-assets-application.css"),
+    "utf-8",
+  );
+  const actualJs = await fsp.readFile(
+    path.join(filesDir, "ru-hexlet-io-packs-js-runtime.js"),
+    "utf-8",
+  );
+  const actualImage = await fsp.readFile(
+    path.join(filesDir, "ru-hexlet-io-assets-professions-nodejs.png"),
   );
 
-  const actualHtml = await fsp.readFile(htmlPath, "utf-8");
-  const actualImage = await fsp.readFile(imagePath);
-
-  const normalizedActual = cheerio.load(actualHtml).html();
-  const normalizedExpected = cheerio.load(expectedHtml).html();
-
   expect(htmlPath).toBe(expectedHtmlPath);
-  expect(normalizedActual).toBe(normalizedExpected);
+  expect(cheerio.load(actualHtml).html()).toBe(cheerio.load(expectedHtml).html());
+  expect(actualCss).toBe(sourceCss);
+  expect(actualJs).toBe(sourceJs);
   expect(actualImage).toEqual(sourceImage);
 });
