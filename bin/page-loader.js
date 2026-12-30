@@ -40,4 +40,9 @@ Options:
 const [url] = positionals;
 const outputDir = values.output || process.cwd();
 
-pageLoader(url, outputDir).then((filepath) => console.log(filepath));
+pageLoader(url, outputDir)
+  .then((filepath) => console.log(filepath))
+  .catch((error) => {
+    console.error(error.message);
+    process.exit(1);
+  });
