@@ -1,6 +1,7 @@
 import path from "node:path";
 import fsp from "node:fs/promises";
 import debug from "debug";
+import Listr from "listr";
 import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
@@ -38,10 +39,20 @@ export const downloadAssets = (assets, targetDir) => {
 
   log("start %d assets → %s", assets.length, targetDir);
 
+  const tasks = new Listr(
+    assets.map((asset) => {
+      return {
+        title: asset.url,
+        task: () => downloadAsset(asset, targetDir),
+      };
+    }),
+    { concurrent: true },
+  );
+
   return fsp
     .mkdir(targetDir, { recursive: true })
     .catch((error) => {
       throw new Error(`Failed to create directory ${targetDir}: ${error.message}`);
     })
-    .then(() => Promise.all(assets.map((asset) => downloadAsset(asset, targetDir))));
+    .then(() => tasks.run());
 };
