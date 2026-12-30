@@ -26,14 +26,28 @@ export const pageLoader = (pageUrl, outputDir = process.cwd()) => {
     const { html, assets } = rewriteHtml(response.data, pageUrl, dirname);
     log("found %d assets", assets.length);
 
-    return fsp.writeFile(filepath, html).then(() => {
-      log("saved %s", getFileName(pageUrl));
-      return assets;
-    });
+    return fsp
+      .writeFile(filepath, html)
+      .catch((error) => {
+        throw new Error(`Failed to write ${filepath}: ${error.message}`);
+      })
+      .then(() => {
+        log("saved %s", getFileName(pageUrl));
+        return assets;
+      });
   };
 
   return axios
     .get(pageUrl)
+    .then((response) => {
+      if (response.status !== 200) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
+      return response;
+    })
+    .catch((error) => {
+      throw new Error(`Failed to load ${pageUrl}: ${error.message}`);
+    })
     .then(parseHtml)
     .then((assets) => downloadAssets(assets, filepathDir))
     .then(() => filepath);

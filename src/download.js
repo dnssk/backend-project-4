@@ -13,10 +13,21 @@ const downloadAsset = (asset, targetDir) => {
 
   const assetPath = path.join(targetDir, asset.fileName);
 
-  return axios.get(asset.url, { responseType: "arraybuffer" }).then((response) => {
-    log("✓ %s", asset.fileName);
-    return fsp.writeFile(assetPath, response.data);
-  });
+  return axios
+    .get(asset.url, { responseType: "arraybuffer" })
+    .then((response) => {
+      if (response.status !== 200) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
+      return response;
+    })
+    .then((response) => {
+      log("✓ %s", asset.fileName);
+      return fsp.writeFile(assetPath, response.data);
+    })
+    .catch((error) => {
+      throw new Error(`Failed to load ${asset.url}: ${error.message}`);
+    });
 };
 
 export const downloadAssets = (assets, targetDir) => {
@@ -29,5 +40,8 @@ export const downloadAssets = (assets, targetDir) => {
 
   return fsp
     .mkdir(targetDir, { recursive: true })
+    .catch((error) => {
+      throw new Error(`Failed to create directory ${targetDir}: ${error.message}`);
+    })
     .then(() => Promise.all(assets.map((asset) => downloadAsset(asset, targetDir))));
 };
