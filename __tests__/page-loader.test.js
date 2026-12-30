@@ -59,3 +59,63 @@ test("pageLoader downloads page", async () => {
   expect(actualJs).toBe(sourceJs);
   expect(actualImage).toEqual(sourceImage);
 });
+
+test("reject on network when loading page", async () => {
+  nock("https://ru.hexlet.io").get("/courses").replyWithError("connect ECONNREFUSED");
+
+  await expect(pageLoader("https://ru.hexlet.io/courses", tempDir)).rejects.toThrow(
+    /Failed to load https:\/\/ru\.hexlet\.io\/courses/,
+  );
+});
+
+test("reject on 404 when loading page", async () => {
+  nock("https://ru.hexlet.io").get("/courses").reply(404);
+
+  await expect(pageLoader("https://ru.hexlet.io/courses", tempDir)).rejects.toThrow(
+    /Failed to load https:\/\/ru\.hexlet\.io\/courses/,
+  );
+});
+
+test("reject on network when loading resource", async () => {
+  const sourceHtml = await readFixture("before.html");
+
+  nock("https://ru.hexlet.io").get("/courses").times(2).reply(200, sourceHtml);
+
+  nock("https://ru.hexlet.io").get("/assets/application.css").replyWithError("ECONNREFUSED");
+
+  nock("https://ru.hexlet.io").get("/assets/professions/nodejs.png").reply(200, Buffer.from([]));
+
+  nock("https://ru.hexlet.io").get("/packs/js/runtime.js").reply(200, "");
+
+  await expect(pageLoader("https://ru.hexlet.io/courses", tempDir)).rejects.toThrow(
+    /Failed to load https:\/\/ru\.hexlet\.io\/assets\/application\.css/,
+  );
+});
+
+test("reject on 500 when loading resource", async () => {
+  const sourceHtml = await readFixture("before.html");
+
+  nock("https://ru.hexlet.io").get("/courses").times(2).reply(200, sourceHtml);
+
+  nock("https://ru.hexlet.io").get("/assets/application.css").reply(500);
+
+  nock("https://ru.hexlet.io").get("/assets/professions/nodejs.png").reply(200, Buffer.from([]));
+
+  nock("https://ru.hexlet.io").get("/packs/js/runtime.js").reply(200, "");
+
+  await expect(pageLoader("https://ru.hexlet.io/courses", tempDir)).rejects.toThrow(
+    /Failed to load https:\/\/ru\.hexlet\.io\/assets\/application\.css/,
+  );
+});
+
+test("rejects on missing output directory", async () => {
+  const sourceHtml = await readFixture("before.html");
+
+  nock("https://ru.hexlet.io").get("/courses").reply(200, sourceHtml);
+
+  const missingDir = path.join(tempDir, "missing-dir");
+
+  await expect(pageLoader("https://ru.hexlet.io/courses", missingDir)).rejects.toThrow(
+    /Failed to write/,
+  );
+});
