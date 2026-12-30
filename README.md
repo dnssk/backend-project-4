@@ -10,6 +10,13 @@
 ## Стек
 
 - JavaScript
+- Node.js
+
+## Минимальные требования
+
+- 🟣 **Node.js** 20.11+
+- 📦 **npm**
+- 👾 **make**
 
 ## Установка
 
@@ -18,7 +25,22 @@
 ```bash
 git clone https://github.com/dnssk/backend-project-4.git
 cd backend-project-4
+make install
+npm link
 ```
+
+- `npm link` — регистрирует исполняемые файлы пакета глобально, после чего утилита запускается по имени `page-loader` как обычная команда.
+
+## Описание проекта
+
+PageLoader – утилита командной строки, которая скачивает страницы из интернета и сохраняет их на компьютере. Вместе со страницей она скачивает все ресурсы (картинки, стили и js) давая возможность открывать страницу без интернета.
+
+По такому же принципу устроено сохранение страниц в браузере 
+
+Поддерживается:
+
+- Отладочное логирование (`DEBUG=page-loader*`)
+- Обработка сетевых и файловых ошибок
 
 ## Использование
 
@@ -29,6 +51,7 @@ cd backend-project-4
 | Загрузка веб-страницы (HTML, CSS, JS, картинки) | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/ac3oNCS1xKyCAx8W) |
 | Отладка и логирование | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/DafRKsr7oQWCYBuO) |
 | Обработка ошибок | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/33vd2VHFoT9usgKw) |
+| Отображение загрузки | [![asciinema](https://img.shields.io/badge/asciinema-смотреть-blueviolet)](https://asciinema.org/a/vNJUlxCo3rR5r7s7) |
 ---
 
 <details>
