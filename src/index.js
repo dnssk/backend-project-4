@@ -52,3 +52,5 @@ export const pageLoader = (pageUrl, outputDir = process.cwd()) => {
     .then((assets) => downloadAssets(assets, filepathDir))
     .then(() => filepath);
 };
+
+export default pageLoader;
