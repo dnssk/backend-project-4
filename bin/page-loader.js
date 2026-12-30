@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import path from "node:path";
 import { parseArgs } from "node:util";
 import { pageLoader } from "../src/index.js";
 
@@ -41,7 +42,10 @@ const [url] = positionals;
 const outputDir = values.output || process.cwd();
 
 pageLoader(url, outputDir)
-  .then((filepath) => console.log(filepath))
+  .then((filepath) => {
+    const fileName = path.basename(filepath);
+    console.log(`Page was downloaded as '${fileName}'`);
+  })
   .catch((error) => {
     console.error(error.message);
     process.exit(1);
