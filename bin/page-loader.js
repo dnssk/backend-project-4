@@ -2,7 +2,9 @@
 
 import path from "node:path";
 import { parseArgs } from "node:util";
+import Listr from "listr";
 import { pageLoader } from "../src/index.js";
+import { downloadAsset } from "../src/download.js";
 
 const options = {
   help: {
@@ -42,6 +44,18 @@ const [url] = positionals;
 const outputDir = values.output || process.cwd();
 
 pageLoader(url, outputDir)
+  .then(({ filepath, assets, filepathDir }) => {
+    const tasks = new Listr(
+      assets.map((asset) => {
+        return {
+          title: asset.url,
+          task: () => downloadAsset(asset, filepathDir),
+        };
+      }),
+      { concurrent: true },
+    );
+    return tasks.run().then(() => filepath);
+  })
   .then((filepath) => {
     const fileName = path.basename(filepath);
     console.log(`Page was downloaded as '${fileName}'`);
